@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import SpecSheet from "../../../components/SpecSheet.astro";
+import Gallery from "../../../components/Gallery.astro";
+import { t } from "../../../i18n/ui";
+import { homePath } from "../../../lib/paths";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({
+    params: { slug: project.data.slug },
+    props: { project },
+  }));
+}
+
+const lang = "en";
+const { project } = Astro.props;
+const copy = t(lang);
+const locale = project.data.en;
+---
+
+<BaseLayout lang={lang} title={project.data.title[lang]} current="projects">
+  <h2 class="project-title">{project.data.title[lang]}</h2>
+  <section class="project-hero">
+    <Image
+      src={project.data.hero}
+      alt={project.data.heroAlt[lang]}
+      widths={[640, 960, 1400]}
+      sizes="(max-width: 800px) 92vw, 610px"
+    />
+    <SpecSheet lines={locale.spec} />
+  </section>
+  {locale.body.length > 0 && (
+    <div class="body-copy">
+      {locale.body.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  )}
+  <Gallery lang={lang} items={project.data.gallery} />
+  <div class="back-wrap">
+    <a class="back" href={homePath(lang)}>{copy.back}</a>
+  </div>
+</BaseLayout>

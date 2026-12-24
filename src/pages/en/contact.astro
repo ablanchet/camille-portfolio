@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ContactLayout from "../../components/ContactLayout.astro";
+import { t } from "../../i18n/ui";
+
+const lang = "en";
+const copy = t(lang);
+---
+
+<BaseLayout lang={lang} title={copy.contactTitle} current="contact">
+  <ContactLayout lang={lang} />
+</BaseLayout>

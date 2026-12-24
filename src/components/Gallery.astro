@@ -1,0 +1,125 @@
+---
+import { Image, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import type { Lang } from "../i18n/ui";
+import { t } from "../i18n/ui";
+
+interface Item {
+  image: ImageMetadata;
+  title: { fr: string; en: string };
+  caption: { fr: string; en: string };
+}
+
+interface Props {
+  lang: Lang;
+  items: Item[];
+}
+
+const { lang, items } = Astro.props;
+const copy = t(lang);
+const prepared = await Promise.all(
+  items.map(async (item) => {
+    const full = await getImage({
+      src: item.image,
+      width: Math.min(item.image.width, 2400),
+    });
+    return { ...item, full };
+  }),
+);
+---
+
+<div class="pswp-gallery" id="project-gallery">
+  <div class="gallery">
+    {prepared.map((item, index) => {
+      const title = item.title[lang];
+      const caption = item.caption[lang];
+      return (
+        <a
+          href={item.full.src}
+          data-pswp-width={item.full.attributes.width ?? item.image.width}
+          data-pswp-height={item.full.attributes.height ?? item.image.height}
+          data-cropped="true"
+          class={index >= 3 ? "is-collapsed" : undefined}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span class="gallery-frame">
+            <Image
+              src={item.image}
+              alt={title || caption || ""}
+              widths={[360, 640, 900]}
+              sizes="(max-width: 800px) 46vw, 310px"
+            />
+            {(title || caption) && (
+              <span class="overlay">
+                {title && <strong>{title}</strong>}
+                {caption && <span>{caption}</span>}
+              </span>
+            )}
+          </span>
+          {(title || caption) && (
+            <span class="cap">
+              {title}
+              {caption ? ` — ${caption}` : ""}
+            </span>
+          )}
+        </a>
+      );
+    })}
+  </div>
+  {items.length > 3 && (
+    <button class="see-more" type="button" data-see-more>{copy.seeMore}</button>
+  )}
+</div>
+
+<script>
+  import PhotoSwipeLightbox from "photoswipe/lightbox";
+  import "photoswipe/style.css";
+
+  const root = document.querySelector("#project-gallery");
+  const button = root?.querySelector("[data-see-more]");
+  button?.addEventListener("click", () => {
+    root?.querySelectorAll(".is-collapsed").forEach((el) => el.classList.remove("is-collapsed"));
+    button.remove();
+  });
+
+  const lightbox = new PhotoSwipeLightbox({
+    gallery: "#project-gallery .gallery",
+    children: "a",
+    pswpModule: () => import("photoswipe"),
+    padding: { top: 40, bottom: 60, left: 16, right: 16 },
+  });
+
+  lightbox.on("uiRegister", () => {
+    lightbox.pswp?.ui?.registerElement({
+      name: "caption",
+      order: 9,
+      isButton: false,
+      appendTo: "root",
+      html: "",
+      onInit: (el, pswp) => {
+        pswp.on("change", () => {
+          const link = pswp.currSlide?.data?.element as HTMLAnchorElement | undefined;
+          const caption = link?.querySelector(".cap")?.textContent?.trim() ?? "";
+          el.textContent = caption;
+          el.style.display = caption ? "block" : "none";
+        });
+      },
+    });
+  });
+
+  lightbox.init();
+</script>
+
+<style>
+  :global(.pswp__caption) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 16px;
+    text-align: center;
+    color: white;
+    font-size: 14px;
+    padding: 0 16px;
+  }
+</style>

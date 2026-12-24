@@ -1,0 +1,74 @@
+---
+import { t, type Lang } from "../i18n/ui";
+import {
+  aboutPath,
+  alternatePath,
+  contactPath,
+  cvPath,
+  homePath,
+} from "../lib/paths";
+import { site } from "../config/site";
+
+interface Props {
+  lang: Lang;
+  current: "projects" | "about" | "cv" | "contact";
+}
+
+const { lang, current } = Astro.props;
+const copy = t(lang);
+const path = Astro.url.pathname;
+---
+
+<header class="site-header wrap">
+  <div class="topbar">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-btn>
+      <span></span><span></span><span></span>
+      <span class="skip">{copy.menu}</span>
+    </button>
+
+    <nav class="nav" aria-label={copy.menu}>
+      <a href={homePath(lang)} aria-current={current === "projects" ? "page" : undefined}>{copy.projects}</a>
+      <a href={aboutPath(lang)} aria-current={current === "about" ? "page" : undefined}>{copy.about}</a>
+      <a href={cvPath(lang)} aria-current={current === "cv" ? "page" : undefined}>{copy.cv}</a>
+      <a href={contactPath(lang)} aria-current={current === "contact" ? "page" : undefined}>{copy.contact}</a>
+    </nav>
+
+    <div class="tools">
+      <div class="lang">
+        <a href={alternatePath(path, "fr")} aria-current={lang === "fr" ? "true" : undefined}>{copy.french}</a>
+        <a href={alternatePath(path, "en")} aria-current={lang === "en" ? "true" : undefined}>{copy.english}</a>
+      </div>
+      <a class="icon-link" href={site.linkedin} aria-label="LinkedIn" target="_blank" rel="noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.8v2h.1c.5-1 1.8-2.1 3.8-2.1 4 0 4.8 2.7 4.8 6.1V23h-4v-6.6c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V23h-4V8.5z"/></svg>
+      </a>
+    </div>
+  </div>
+  <hr class="rule rule-nav" />
+
+  <div class="mobile-panel" id="mobile-menu" data-menu>
+    <a href={homePath(lang)} aria-current={current === "projects" ? "page" : undefined}>{copy.projects}</a>
+    <a href={aboutPath(lang)} aria-current={current === "about" ? "page" : undefined}>{copy.about}</a>
+    <a href={cvPath(lang)} aria-current={current === "cv" ? "page" : undefined}>{copy.cv}</a>
+    <a href={contactPath(lang)} aria-current={current === "contact" ? "page" : undefined}>{copy.contact}</a>
+    <div class="mobile-lang">
+      <a href={alternatePath(path, "fr")} aria-current={lang === "fr" ? "true" : undefined}>FR</a>
+      <a href={alternatePath(path, "en")} aria-current={lang === "en" ? "true" : undefined}>EN</a>
+    </div>
+  </div>
+
+  <div class="identity">
+    <h1>{site.name}</h1>
+    <p>{copy.tagline1}</p>
+    <p>{copy.tagline2}</p>
+  </div>
+  <hr class="rule" />
+</header>
+
+<script>
+  const btn = document.querySelector("[data-menu-btn]");
+  const panel = document.querySelector("[data-menu]");
+  btn?.addEventListener("click", () => {
+    const open = panel?.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+</script>

@@ -1,0 +1,76 @@
+---
+fr:
+  lines:
+  - Expérience
+  - 2017 - Chef de projet - Ingénierie & Modélisation
+  - Nordic Structures
+  - 2016 - Chef de projet Jr. - Ingénierie & Architecture
+  - DVVD & DVA
+  - 2015 - Chef de projet Jr. - Ingénierie & Architecture
+  - Egis Concept (Elioth)
+  - 2012 - Technicien en dessin
+  - DEP
+  - 2010 - Chef de projet Jr. - Architecture
+  - Fresh Architectures
+  - Fricout-Cassignol Architectes
+  - 2009 - Assistant Ingénieur Chantier.
+  - Eiffage Construction
+  - Formation
+  - 2016 - Ingénieur en génie civil et construction
+  - Ecole nationale des ponts et chaussées, France
+  - 2013 - Architecte diplômé d'Etat
+  - Ecole d'architecture de la ville et des territoires, France
+  - Ecole nationale supérieure d'architecture de Paris Malaquais, France
+  - 2007 - Baccalauréat scientifique, spé. mathématiques
+  - Lycée Christophe Colomb, France
+  - Compétences
+  - Conception de bâtiments et d'ouvrages de génie civil
+  - Optimisation et calcul de structures complexes
+  - Architecture et urbanisme
+  - Qualités
+  - Esprit d’analyse et de synthèse ; Goût du défi technique ; Créativité ; Persévérance ; Fiabilité ; Adaptabilité
+  - Informatique
+  - AutoCAD ; Revit ; SAP 2000 ; GSA ; MS Office ; Rhinoceros3D ; Grasshopper ; Sketchup ; Indesign ; Illustrator ; Photoshop ; Woodworks Sizer
+  - Langues
+  - Français, Anglais, Italien, Allemand
+  - Publications
+  - '2013 - Contre-culture et alternatives : les dispositifs énergétiques des années 1970'
+  - 2011 - Eutopies?
+en:
+  lines:
+  - Expérience
+  - 2017 - Chef de projet - Ingénierie & Modélisation
+  - Nordic Structures
+  - 2016 - Chef de projet Jr. - Ingénierie & Architecture
+  - DVVD & DVA
+  - 2015 - Chef de projet Jr. - Ingénierie & Architecture
+  - Egis Concept (Elioth)
+  - 2012 - Technicien en dessin
+  - DEP
+  - 2010 - Chef de projet Jr. - Architecture
+  - Fresh Architectures
+  - Fricout-Cassignol Architectes
+  - 2009 - Assistant Ingénieur Chantier.
+  - Eiffage Construction
+  - Formation
+  - 2016 - Ingénieur en génie civil et construction
+  - Ecole nationale des ponts et chaussées, France
+  - 2013 - Architecte diplômé d'Etat
+  - Ecole d'architecture de la ville et des territoires, France
+  - Ecole nationale supérieure d'architecture de Paris Malaquais, France
+  - 2007 - Baccalauréat scientifique, spé. mathématiques
+  - Lycée Christophe Colomb, France
+  - Compétences
+  - Conception de bâtiments et d'ouvrages de génie civil
+  - Optimisation et calcul de structures complexes
+  - Architecture et urbanisme
+  - Qualités
+  - Esprit d’analyse et de synthèse ; Goût du défi technique ; Créativité ; Persévérance ; Fiabilité ; Adaptabilité
+  - Informatique
+  - AutoCAD ; Revit ; SAP 2000 ; GSA ; MS Office ; Rhinoceros3D ; Grasshopper ; Sketchup ; Indesign ; Illustrator ; Photoshop ; Woodworks Sizer
+  - Langues
+  - Français, Anglais, Italien, Allemand
+  - Publications
+  - '2013 - Contre-culture et alternatives : les dispositifs énergétiques des années 1970'
+  - 2011 - Eutopies?
+---

@@ -1,0 +1,18 @@
+{
+  "name": "camille-guerout-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check:routes": "node scripts/check-routes.mjs"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^5.2.8",
+    "astro": "^7.5.3",
+    "photoswipe": "^5.4.4"
+  }
+}

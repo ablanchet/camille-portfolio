@@ -1,0 +1,36 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import type { Lang } from "../i18n/ui";
+import { projectPath } from "../lib/paths";
+
+interface Props {
+  lang: Lang;
+  projects: CollectionEntry<"projects">[];
+}
+
+const { lang, projects } = Astro.props;
+---
+
+<section class="project-grid">
+  {projects.map((project) => (
+    <div>
+      <a class="card" href={projectPath(lang, project.data.slug)}>
+        <Image
+          src={project.data.thumb}
+          alt={`${project.data.cardTitle[lang]} — ${project.data.cardSubtitle[lang]}`}
+          widths={[320, 480, 640]}
+          sizes="(max-width: 800px) 46vw, 230px"
+        />
+        <span class="overlay">
+          <strong>{project.data.cardTitle[lang]}</strong>
+          <span>{project.data.cardSubtitle[lang]}</span>
+        </span>
+      </a>
+      <div class="card-caption">
+        <strong>{project.data.cardTitle[lang]}</strong>
+        {project.data.cardSubtitle[lang]}
+      </div>
+    </div>
+  ))}
+</section>

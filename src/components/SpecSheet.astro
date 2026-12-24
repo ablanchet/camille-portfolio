@@ -1,0 +1,45 @@
+---
+interface Props {
+  lines: string[];
+}
+
+type Block =
+  | { type: "p"; text: string }
+  | { type: "gap" }
+  | { type: "ul"; items: string[] };
+
+const { lines } = Astro.props;
+
+// Group consecutive "- " lines into one list.
+const blocks: Block[] = [];
+for (const line of lines) {
+  if (line.startsWith("- ")) {
+    const last = blocks.at(-1);
+    if (last?.type === "ul") last.items.push(line.slice(2));
+    else blocks.push({ type: "ul", items: [line.slice(2)] });
+  } else if (line.trim() === "") {
+    blocks.push({ type: "gap" });
+  } else {
+    blocks.push({ type: "p", text: line });
+  }
+}
+
+/** Split "**bold** rest" into runs; odd runs are bold. */
+const runs = (text: string) => text.split("**").map((value, i) => ({ value, bold: i % 2 === 1 }));
+---
+
+<div class="spec">
+  {blocks.map((block) => {
+    if (block.type === "gap") return <p class="gap" aria-hidden="true"></p>;
+    if (block.type === "ul") {
+      return (
+        <ul>
+          {block.items.map((item) => (
+            <li>{runs(item).map((run) => (run.bold ? <strong>{run.value}</strong> : run.value))}</li>
+          ))}
+        </ul>
+      );
+    }
+    return <p>{runs(block.text).map((run) => (run.bold ? <strong>{run.value}</strong> : run.value))}</p>;
+  })}
+</div>

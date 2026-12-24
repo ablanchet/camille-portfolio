@@ -1,0 +1,13 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectGrid from "../components/ProjectGrid.astro";
+import { t } from "../i18n/ui";
+
+const lang = "fr";
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout lang={lang} title={t(lang).homeTitle} current="projects">
+  <ProjectGrid lang={lang} projects={projects} />
+</BaseLayout>

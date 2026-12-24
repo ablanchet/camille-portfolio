@@ -1,0 +1,15 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CvLayout from "../../components/CvLayout.astro";
+import { t } from "../../i18n/ui";
+import { groupCv } from "../../lib/cv";
+
+const lang = "en";
+const cv = await getEntry("pages", "cv");
+const sections = groupCv(cv?.data.en?.lines ?? []);
+---
+
+<BaseLayout lang={lang} title={t(lang).cvTitle} current="cv">
+  <CvLayout sections={sections} />
+</BaseLayout>

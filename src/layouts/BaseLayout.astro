@@ -1,0 +1,38 @@
+---
+import "@fontsource/barlow/300.css";
+import "@fontsource/barlow/400.css";
+import "@fontsource/barlow/500.css";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { t, type Lang } from "../i18n/ui";
+import { site } from "../config/site";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  current: "projects" | "about" | "cv" | "contact";
+}
+
+const { lang, title, current } = Astro.props;
+const copy = t(lang);
+---
+
+<!doctype html>
+<html lang={copy.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    <title>{title} | {site.name}</title>
+    <meta name="description" content={`${site.name} — ${copy.tagline1}, ${copy.tagline2}`} />
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Skip</a>
+    <Header lang={lang} current={current} />
+    <main id="contenu" class="wrap">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

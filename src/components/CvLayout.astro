@@ -1,0 +1,31 @@
+---
+import type { CvSection } from "../lib/cv";
+
+interface Props {
+  sections: CvSection[];
+}
+
+const { sections } = Astro.props;
+const leftTitles = new Set(["Expérience", "Experience", "Formation"]);
+const left = sections.filter((section) => leftTitles.has(section.title));
+const right = sections.filter((section) => !leftTitles.has(section.title));
+---
+
+<section class="cv">
+  {[left, right].map((column) => (
+    <div class="cv-col">
+      {column.map((section) => (
+        <div class="cv-section">
+          <h2>{section.title}</h2>
+          {section.entries.map((entry) => (
+            <div class="entry">
+              <p class="role">{entry.role}</p>
+              {entry.details.map((detail) => <p class="org">{detail}</p>)}
+            </div>
+          ))}
+          {section.lines.map((line) => <p>{line}</p>)}
+        </div>
+      ))}
+    </div>
+  ))}
+</section>
